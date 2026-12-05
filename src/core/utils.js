@@ -74,3 +74,8 @@ export function getRankEvolution(rankHistory = {}, coinId) {
   ranks.sort((a, b) => a.date.localeCompare(b.date));
   return ranks[0].rank - ranks[ranks.length - 1].rank;
 }
+
+// Public address of the app, without the current route (HashRouter) or query string
+export function getAppUrl({ origin, pathname }) {
+  return `${origin}${pathname.replace(/index\.html$/, '')}`;
+}

@@ -1,12 +1,25 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import ShareModal from './ShareModal.jsx';
 
 export default function NavMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
   const menuRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const location = useLocation();
 
   const close = useCallback(() => setIsOpen(false), []);
+
+  const openShare = () => {
+    close();
+    setIsSharing(true);
+  };
+
+  const closeShare = () => {
+    setIsSharing(false);
+    menuButtonRef.current.focus();
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -25,6 +38,7 @@ export default function NavMenu() {
         className={`hamburger-btn ${isOpen ? 'open' : ''}`}
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Menu"
+        ref={menuButtonRef}
       >
         <span />
         <span />
@@ -66,8 +80,29 @@ export default function NavMenu() {
             </svg>
             Bourse
           </Link>
+          <button type="button" className="nav-item" onClick={openShare}>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z" />
+            </svg>
+            Partager (QR code)
+          </button>
         </nav>
       )}
+
+      {isSharing && <ShareModal onClose={closeShare} />}
     </div>
   );
 }

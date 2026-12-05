@@ -45,6 +45,12 @@ describe('filterStablecoins', () => {
     ]);
     expect(result.length).toBe(2);
   });
+
+  it('should filter out United Stables, Open USD and the Spiko Amundi fund tokens', () => {
+    const symbols = ['U', 'ousd', 'safo', 'eursafo', 'gbpsafo', 'chfsafo', 'uni'];
+    const result = filterStablecoins(symbols.map((symbol) => ({ symbol })));
+    expect(result.map((c) => c.symbol)).toEqual(['uni']);
+  });
 });
 
 describe('enrichWithCategories', () => {

@@ -20,6 +20,13 @@ export const STABLECOINS = [
   'usyc',
   'usdy',
   'rlusd',
+  'u', // United Stables
+  'ousd', // Open USD
+  // Spiko Amundi Overnight Swap Fund (one token per currency)
+  'safo',
+  'eursafo',
+  'gbpsafo',
+  'chfsafo',
 ];
 
 export const COINGECKO_BASE = '/api/coingecko';

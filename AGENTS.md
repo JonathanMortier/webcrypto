@@ -45,6 +45,7 @@ src/
 │   ├── MarketIndicators.jsx # Market stats bar (cap, volume, dominance)
 │   ├── NavMenu.jsx         # Hamburger navigation menu
 │   ├── PriceChart.jsx      # Chart.js line chart (1h/24h/7d/30d/1y)
+│   ├── ShareModal.jsx      # QR code dialog to share the app
 │   ├── Status.jsx          # Loading spinner & Error+Retry components
 │   └── WeatherWidget.jsx   # Weather display in market indicators
 ├── core/
@@ -101,6 +102,7 @@ src/
 | `InstallPrompt`    | `InstallPrompt.jsx`    | PWA install button (beforeinstallprompt event)                       |
 | `NavMenu`          | `NavMenu.jsx`          | Hamburger nav: `/` (CryptoWatch) and `/bourse` (Bourse)              |
 | `PriceChart`       | `PriceChart.jsx`       | Chart.js line chart with timeframe buttons                           |
+| `ShareModal`       | `ShareModal.jsx`       | QR code + copy link, opened from NavMenu                             |
 | `WeatherWidget`    | `WeatherWidget.jsx`    | City + temp + icon in market indicators                              |
 | `Loading`          | `Status.jsx`           | "Chargement des données..." spinner                                  |
 | `Error`            | `Status.jsx`           | Error message + "Réessayer" button                                   |

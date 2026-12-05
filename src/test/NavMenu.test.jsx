@@ -90,4 +90,71 @@ describe('NavMenu', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/');
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
+
+  const openShare = () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+    fireEvent.click(screen.getByRole('button', { name: /Partager/ }));
+  };
+
+  it('should show a QR code dialog pointing to the app and close the menu', () => {
+    renderNavMenu();
+    openShare();
+    expect(screen.getByRole('dialog', { name: /Partager/ })).toBeInTheDocument();
+    expect(screen.getByTitle('QR code vers CryptoWatch')).toBeInTheDocument();
+    expect(screen.getByText(`${window.location.origin}/`)).toBeInTheDocument();
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+  });
+
+  it('should close the dialog with the close button and give focus back to the menu', () => {
+    renderNavMenu();
+    openShare();
+    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Menu' })).toHaveFocus();
+  });
+
+  it('should close the dialog with Escape', () => {
+    renderNavMenu();
+    openShare();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('should close on a backdrop click but not on a click inside the dialog', () => {
+    renderNavMenu();
+    openShare();
+    fireEvent.click(screen.getByRole('dialog'));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('dialog').parentElement);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('should not let keyboard shortcuts reach the window while the dialog is open', () => {
+    const onKeyDown = vi.fn();
+    window.addEventListener('keydown', onKeyDown);
+    renderNavMenu();
+    openShare();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 't' });
+    window.removeEventListener('keydown', onKeyDown);
+    expect(onKeyDown).not.toHaveBeenCalled();
+  });
+
+  it('should copy the app link', async () => {
+    const writeText = vi.fn().mockResolvedValue();
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    renderNavMenu();
+    openShare();
+    fireEvent.click(screen.getByRole('button', { name: 'Copier le lien' }));
+    expect(await screen.findByText('Lien copié !')).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/`);
+  });
+
+  it('should explain when the link cannot be copied', async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error('denied'));
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    renderNavMenu();
+    openShare();
+    fireEvent.click(screen.getByRole('button', { name: 'Copier le lien' }));
+    expect(await screen.findByText(/Copie impossible/)).toBeInTheDocument();
+  });
 });
